@@ -1,0 +1,133 @@
+# frost-quorum .gitignore
+# started this at like 11pm and kept adding stuff, probably missing things still
+# TODO: ask Priya if we need to ignore the oracle config too
+
+# Environment / secrets — DO NOT COMMIT these again, Tomás
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+.env.dev
+*.env
+secrets.json
+secrets.local.json
+config/secrets/
+.secrets/
+
+# I keep accidentally committing these, mise en place etc
+config/local.js
+config/local.ts
+config/local.json
+local.config.*
+
+# keys and certs
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa
+id_ed25519
+*.keystore
+
+# node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+.yarn/cache
+.yarn/unplugged
+.yarn/build-state.yml
+.npm/
+
+# build artifacts
+dist/
+build/
+out/
+.next/
+.nuxt/
+coverage/
+*.tsbuildinfo
+
+# hardhat / foundry / on-chain stuff
+artifacts/
+cache/
+typechain/
+typechain-types/
+# deployments/ — не удалять, нам нужна история деплоев
+# actually wait we DO want to commit network deployments, just not local
+deployments/localhost/
+deployments/hardhat/
+
+# python (oracle scripts, analysis stuff)
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# jupyter — Kwame's notebooks have credentials in outputs AGAIN
+.ipynb_checkpoints/
+*.ipynb
+
+# OS stuff
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+.Spotlight-V100
+.Trashes
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.vim/
+.history/
+
+# logs
+logs/
+*.log
+*.log.*
+log/
+
+# temp / scratch
+tmp/
+temp/
+scratch/
+*.tmp
+*.bak
+# ugh 이거 계속 올라가네
+.cache/
+
+# docker local overrides
+docker-compose.override.yml
+docker-compose.local.yml
+.docker/
+
+# coverage reports
+coverage/
+.nyc_output/
+lcov.info
+*.lcov
+
+# misc that bit us
+*.orig
+*.rej
+.eslintcache
+.stylelintcache
+*.tgz
